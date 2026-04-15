@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dein erster KI-Bot – Bonus 3 von KI.Reseller</title>
+
+<!--
+===============================================================================
+  KI.RESELLER · BONUS 3 · DEIN FERTIGER KI-BOT
+===============================================================================
+
+  HERZLICH WILLKOMMEN!
+
+  Du hast gerade eine einzige Datei geöffnet. In dieser Datei steckt alles,
+  was du brauchst, um deinen ersten KI-Bot zu zeigen:
+
+  1. Die komplette Fake-Handwerker-Website (zum Vorführen)
+  2. Das lauffähige Chat-Widget (mit Demo-Flow)
+  3. Diese Anleitung (als Kommentare direkt im Code)
+
+  KEINE INSTALLATION. KEIN SETUP. KEIN ORDNER-GEBASTEL.
+  Du hast diese HTML-Datei im Browser geöffnet – der Bot läuft bereits
+  unten rechts. Klick drauf und probier's aus.
+
+  -----------------------------------------------------------------------------
+  SO PASST DU DEN BOT AN DEINEN KUNDEN AN
+  -----------------------------------------------------------------------------
+
+  Scroll in dieser Datei ganz nach unten, bis du diesen Block siehst:
+
+      <script>
+        const KI_BOT_CONFIG = {
+          company:  "Mustermann Bau",
+          ...
+        }
+      </script>
+
+  Ändere dort die Werte zwischen den Anführungszeichen. Speichern. Seite neu
+  laden. Fertig. Du brauchst keinen Code zu verstehen. Du ersetzt nur Text.
+
+  -----------------------------------------------------------------------------
+  WIE DU DIESE DATEI BEARBEITEST (falls du noch nie Code angefasst hast)
+  -----------------------------------------------------------------------------
+
+  MAC:
+    1. Lade dir Sublime Text (sublimetext.com) oder VS Code (code.visualstudio.com)
+       kostenlos runter. Beide funktionieren out of the box.
+    2. Alternativ: Rechtsklick im Finder → "Öffnen mit" → TextEdit.
+       WICHTIG: Im TextEdit-Menü oben "Format → Rich-Text-Formatierung verwenden"
+       AUSSCHALTEN. Sonst zerstört TextEdit den Code.
+
+  WINDOWS:
+    1. Lade dir Notepad++ (notepad-plus-plus.org) oder VS Code
+       (code.visualstudio.com) kostenlos runter.
+    2. Alternativ: Rechtsklick → "Öffnen mit" → "Editor".
+
+  -----------------------------------------------------------------------------
+  DER SALES-CALL-WORKFLOW
+  -----------------------------------------------------------------------------
+
+  1. Bevor der Call startet: Diese Datei kopieren, umbenennen in z.B.
+     "demo-malerbetrieb-mueller.html". Die Config unten austauschen gegen
+     die echten Daten des Kunden.
+
+  2. Im Call: Screen-Share starten, die angepasste Datei im Browser öffnen,
+     unten rechts auf den Chat-Button klicken. Den Kunden sprechen lassen:
+     "Hier sehen Sie, wie Ihr digitaler Mitarbeiter aussehen würde..."
+
+  3. Der Bot führt ihn durch 5 Fragen: Anliegen → Ort → Termin → Telefon →
+     Abschluss. Der Kunde erlebt live, wie es sich anfühlt.
+
+  4. Danach: Angebot raus. Anzahlung rein. Echten Live-Bot einrichten lernst
+     du im KI.Reseller-Programm.
+
+  -----------------------------------------------------------------------------
+  HILFE?
+  -----------------------------------------------------------------------------
+
+  Wenn etwas nicht funktioniert: Instagram-DM an @benjaminfeichter.ai
+  mit einem Screenshot. Ich helfe.
+
+  Benjamin Feichter · KI.Reseller · benjaminfeichter.com
+===============================================================================
+-->
+
+<style>
+  /* =========================================================================
+     DEMO-SEITE (die Fake-Handwerker-Website)
+     Das ist die Optik, die dein Prospect im Sales-Call sieht.
+     Du musst hier nichts ändern – es geht nur darum, dass der Bot in einer
+     realistischen Umgebung läuft.
+     ========================================================================= */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #f0f2f5;
+    color: #1a1a1a;
+    line-height: 1.6;
+  }
+  .hero {
+    background: linear-gradient(135deg, #1a2942 0%, #2d4059 100%);
+    color: #fff;
+    padding: 80px 20px 100px;
+    text-align: center;
+  }
+  .hero h1 {
+    font-size: clamp(32px, 5vw, 56px);
+    margin-bottom: 16px;
+    font-weight: 800;
+    letter-spacing: -1px;
+  }
+  .hero p {
+    font-size: 18px;
+    opacity: 0.85;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  .container {
+    max-width: 900px;
+    margin: -40px auto 0;
+    padding: 40px 24px;
+  }
+  .card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 32px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  }
+  .card h2 {
+    font-size: 24px;
+    margin-bottom: 12px;
+    color: #1a2942;
+  }
+  .card p {
+    color: #4a5568;
+    margin-bottom: 12px;
+  }
+  .arrow {
+    position: fixed;
+    bottom: 100px;
+    right: 110px;
+    background: #1a2942;
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    animation: arrowBounce 2s ease-in-out infinite;
+    z-index: 1000;
+  }
+  .arrow::after {
+    content: '';
+    position: absolute;
+    right: -8px;
+    top: 50%;
+    transform: translateY(-50%);
+    border-left: 8px solid #1a2942;
+    border-top: 8px solid transparent;
+    border-bottom: 8px solid transparent;
+  }
+  @keyframes arrowBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+  @media (max-width: 600px) { .arrow { display: none; } }
+
+  /* =========================================================================
+     CHAT-WIDGET STYLES
+     Die Optik des Bots. Alle Farben werden per CSS-Variable gesetzt,
+     die aus dem Config-Block unten kommen.
+     ========================================================================= */
+  .krw-widget * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+  .krw-launcher {
+    position: fixed; bottom: 24px; right: 24px;
+    width: 64px; height: 64px; border-radius: 50%;
+    background: var(--krw-color); color: #fff;
+    border: none; cursor: pointer;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.18), 0 2px 6px rgba(0,0,0,0.1);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 2147483646;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .krw-launcher:hover { transform: scale(1.05); box-shadow: 0 12px 32px rgba(0,0,0,0.22); }
+  .krw-launcher svg { width: 28px; height: 28px; }
+  .krw-pulse {
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    border-radius: 50%; background: var(--krw-color); opacity: 0.4;
+    animation: krwPulse 2s ease-out infinite;
+  }
+  @keyframes krwPulse {
+    0% { transform: scale(1); opacity: 0.4; }
+    100% { transform: scale(1.5); opacity: 0; }
+  }
+  .krw-window {
+    position: fixed; bottom: 100px; right: 24px;
+    width: 380px; max-width: calc(100vw - 48px);
+    height: 560px; max-height: calc(100vh - 140px);
+    background: #fff; border-radius: 16px;
+    box-shadow: 0 24px 64px rgba(0,0,0,0.2), 0 4px 12px rgba(0,0,0,0.1);
+    display: none; flex-direction: column;
+    overflow: hidden; z-index: 2147483647;
+    animation: krwSlideUp 0.3s ease-out;
+  }
+  .krw-window.open { display: flex; }
+  @keyframes krwSlideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .krw-header {
+    background: linear-gradient(135deg, var(--krw-color) 0%, var(--krw-color-dark) 100%);
+    color: #fff; padding: 18px 20px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .krw-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: rgba(255,255,255,0.25);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 18px;
+  }
+  .krw-header-info { flex: 1; }
+  .krw-header-info .name { font-weight: 700; font-size: 15px; }
+  .krw-header-info .status { font-size: 11px; opacity: 0.85; display: flex; align-items: center; gap: 5px; margin-top: 2px; }
+  .krw-status-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #00ff9d; box-shadow: 0 0 0 2px rgba(0,255,157,0.3);
+    animation: krwBlink 2s ease-in-out infinite;
+  }
+  @keyframes krwBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+  .krw-close {
+    background: rgba(255,255,255,0.15); border: none;
+    width: 32px; height: 32px; border-radius: 50%;
+    color: #fff; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .krw-close:hover { background: rgba(255,255,255,0.28); }
+  .krw-body {
+    flex: 1; overflow-y: auto; padding: 20px;
+    background: #f7f8fa;
+  }
+  .krw-msg {
+    max-width: 85%; padding: 10px 14px; border-radius: 16px;
+    margin-bottom: 10px; font-size: 13.5px; line-height: 1.45;
+    word-wrap: break-word; animation: krwFade 0.3s;
+  }
+  @keyframes krwFade {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .krw-msg.bot {
+    background: #fff; color: #1a1a1a;
+    border-bottom-left-radius: 4px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+  }
+  .krw-msg.user {
+    background: var(--krw-color); color: #fff;
+    margin-left: auto; border-bottom-right-radius: 4px;
+  }
+  .krw-typing {
+    background: #fff; padding: 14px 16px; border-radius: 16px;
+    border-bottom-left-radius: 4px; display: inline-flex; gap: 4px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+  }
+  .krw-typing span {
+    width: 7px; height: 7px; border-radius: 50%; background: #b0b4bf;
+    animation: krwBounce 1.4s ease-in-out infinite;
+  }
+  .krw-typing span:nth-child(2) { animation-delay: 0.2s; }
+  .krw-typing span:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes krwBounce {
+    0%, 60%, 100% { transform: translateY(0); opacity: 0.5; }
+    30%           { transform: translateY(-6px); opacity: 1; }
+  }
+  .krw-input-area {
+    border-top: 1px solid #e5e7eb; padding: 14px 16px;
+    background: #fff; display: flex; gap: 10px;
+  }
+  .krw-input {
+    flex: 1; border: 1px solid #e5e7eb; border-radius: 24px;
+    padding: 10px 16px; font-size: 14px; outline: none;
+    transition: border-color 0.2s;
+  }
+  .krw-input:focus { border-color: var(--krw-color); }
+  .krw-send {
+    background: var(--krw-color); color: #fff; border: none;
+    width: 42px; height: 42px; border-radius: 50%; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.15s;
+  }
+  .krw-send:hover { transform: scale(1.05); }
+  .krw-footer {
+    text-align: center; padding: 8px; background: #fff;
+    border-top: 1px solid #f0f1f5;
+    font-size: 10px; color: #8a8fa0; letter-spacing: 0.3px;
+  }
+  .krw-footer a { color: var(--krw-color); text-decoration: none; font-weight: 600; }
+  @media (max-width: 480px) {
+    .krw-window {
+      width: 100%; height: 100%; max-height: 100%;
+      bottom: 0; right: 0; border-radius: 0;
+    }
+    .krw-launcher { bottom: 16px; right: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- =========================================================================
+     DEMO-SEITE (Fake-Handwerker-Webseite)
+     Die Texte hier kannst du anpassen, musst du aber nicht. Sie dient nur
+     als Hintergrund, damit der Bot in einer realistischen Umgebung läuft.
+     Der Firmenname und die Branche werden automatisch aus der Config gezogen.
+     ========================================================================= -->
+
+<div class="hero">
+  <h1 id="demo-company-title">Mustermann Bau GmbH</h1>
+  <p id="demo-company-subtitle">Malerei · Trockenbau · Renovierung · Seit 1987 in München</p>
+</div>
+
+<div class="container">
+  <div class="card">
+    <h2>👋 Hallo und willkommen!</h2>
+    <p><strong>Das ist deine All-in-One-Datei.</strong> Du hast sie gerade geöffnet – und unten rechts siehst du bereits den Chat-Button mit Puls-Effekt. Klick drauf und spiel den Demo-Flow einmal durch.</p>
+    <p>Du kannst diese Datei beliebig oft kopieren und für jeden Prospect einzeln anpassen. Der Firmenname oben im Hero-Bereich wird automatisch aus dem Config-Block weiter unten gezogen.</p>
+  </div>
+
+  <div class="card">
+    <h2>Wie du den Bot auf deinen Kunden anpasst</h2>
+    <p>Öffne diese HTML-Datei in einem Text-Editor (VS Code, Sublime, Notepad++, TextEdit). Scroll ganz nach unten bis zum Block <code>KI_BOT_CONFIG</code>. Ändere dort die Werte in Anführungszeichen – Firmenname, Branche, Stadt, Farbe. Speichern. Browser-Tab neu laden. Fertig.</p>
+    <p><strong>Im Sales-Call:</strong> Vorher die Datei kopieren, z.B. als <code>demo-kunde-mueller.html</code>. Config anpassen. Im Call per Screen-Share öffnen. Der Kunde sieht seinen eigenen Firmennamen im Bot. Das ist der Wow-Moment.</p>
+  </div>
+
+  <div class="card">
+    <h2>Der Demo-Flow</h2>
+    <p>Der Bot läuft komplett offline auf deinem Laptop – ohne API, ohne Internet, ohne Server. Er führt den Kunden durch 5 vordefinierte Schritte: Anliegen → Ort → Termin → Telefon → Abschluss. Genau das, was ein echter Mitarbeiter am Telefon machen würde.</p>
+    <p>Das ist der perfekte Demo-Modus für Sales-Calls. Wenn dein erster Kunde unterschreibt und du den Bot live auf seine Website bringen willst, lernst du das im KI.Reseller-Programm.</p>
+  </div>
+</div>
+
+<div class="arrow">Klick den grünen Button →</div>
+
+
+<!-- =========================================================================
+     👇👇👇  HIER ÄNDERST DU DIE WERTE  👇👇👇
+
+     Das ist der einzige Block, den du anfassen musst, um den Bot an einen
+     Kunden anzupassen. Ändere die Werte zwischen den Anführungszeichen.
+     Speichern. Seite neu laden. Fertig.
+     ========================================================================= -->
+<script>
+  const KI_BOT_CONFIG = {
+
+    // === UNTERNEHMEN DES KUNDEN ===
+    company:  "Mustermann Bau",        // Firmenname (erscheint in Begrüßung)
+    industry: "Malerbetrieb",          // Branche (z.B. "Zahnarztpraxis", "Steuerkanzlei")
+    city:     "München",               // Standort
+    phone:    "+49 89 123 45 67",      // Telefonnummer für Rückruf
+
+    // === DER BOT ===
+    agent:    "Mara",                  // Name des digitalen Mitarbeiters
+    color:    "#00c97d"                // Primärfarbe (HEX-Code, z.B. aus dem Kunden-Logo)
+
+  };
+</script>
+
+
+<!-- =========================================================================
+     CHAT-WIDGET LOGIK
+     Ab hier musst du nichts mehr anfassen. Der Code baut sich den Bot
+     selbst zusammen anhand der Config oben.
+     ========================================================================= -->
+<script>
+(function() {
+  'use strict';
+
+  const config = KI_BOT_CONFIG;
+
+  // Demo-Flow: 5 vordefinierte Schritte
+  const demoFlow = [
+    {
+      condition: (s) => s.step === 0,
+      response: (s) => { s.step = 1; return `Hallo! Ich bin ${config.agent}, die digitale Assistentin von ${config.company}. Wie kann ich Ihnen helfen?`; }
+    },
+    {
+      condition: (s) => s.step === 1,
+      response: (s) => { s.step = 2; s.anliegen = s.lastMessage; return `Verstanden, danke für die Info. Damit mein Chef Ihnen direkt ein passendes Angebot machen kann: In welcher Stadt oder PLZ soll der Auftrag stattfinden?`; }
+    },
+    {
+      condition: (s) => s.step === 2,
+      response: (s) => { s.step = 3; s.ort = s.lastMessage; return `Perfekt. Haben Sie schon einen ungefähren Wunschtermin oder ist es eher dringend?`; }
+    },
+    {
+      condition: (s) => s.step === 3,
+      response: (s) => { s.step = 4; s.termin = s.lastMessage; return `Gut notiert. Zu guter Letzt: Unter welcher Telefonnummer erreicht Sie mein Chef für den persönlichen Rückruf?`; }
+    },
+    {
+      condition: (s) => s.step === 4,
+      response: (s) => { s.step = 5; s.telefon = s.lastMessage; return `Alles notiert. Ich habe Ihre Anfrage soeben an den Chef weitergeleitet – er meldet sich heute noch persönlich bei Ihnen. Schönen Tag und bis gleich!`; }
+    },
+    {
+      condition: (s) => s.step >= 5,
+      response: () => `Ihre Anfrage liegt bereits beim Chef. Er meldet sich in Kürze bei Ihnen. Falls es dringend ist, rufen Sie gerne direkt an${config.phone ? `: ${config.phone}` : ''}.`
+    }
+  ];
+
+  const state = {
+    isOpen: false, step: 0, lastMessage: '',
+    messages: [], anliegen: '', ort: '', termin: '', telefon: ''
+  };
+
+  // Farb-Hilfsfunktion (dunklere Variante für Gradient)
+  function darken(hex, percent) {
+    const num = parseInt(hex.replace('#', ''), 16);
+    const amt = Math.round(2.55 * percent);
+    const r = Math.max(0, (num >> 16) - amt);
+    const g = Math.max(0, ((num >> 8) & 0x00ff) - amt);
+    const b = Math.max(0, (num & 0x0000ff) - amt);
+    return '#' + (0x1000000 + (r << 16) + (g << 8) + b).toString(16).slice(1);
+  }
+
+  // CSS-Variablen setzen
+  document.documentElement.style.setProperty('--krw-color', config.color);
+  document.documentElement.style.setProperty('--krw-color-dark', darken(config.color, 15));
+
+  // Firmenname im Hero-Bereich automatisch setzen
+  const heroTitle = document.getElementById('demo-company-title');
+  const heroSub = document.getElementById('demo-company-subtitle');
+  if (heroTitle) heroTitle.textContent = config.company;
+  if (heroSub)   heroSub.textContent   = `${config.industry} in ${config.city}`;
+
+  // Widget-DOM bauen
+  const widget = document.createElement('div');
+  widget.className = 'krw-widget';
+  widget.innerHTML = `
+    <button class="krw-launcher" id="krw-launcher" aria-label="Chat öffnen">
+      <span class="krw-pulse"></span>
+      <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+      </svg>
+    </button>
+    <div class="krw-window" id="krw-window">
+      <div class="krw-header">
+        <div class="krw-avatar">${config.agent.charAt(0).toUpperCase()}</div>
+        <div class="krw-header-info">
+          <div class="name">${config.agent}</div>
+          <div class="status"><span class="krw-status-dot"></span>Antwortet in wenigen Sekunden</div>
+        </div>
+        <button class="krw-close" id="krw-close" aria-label="Schließen">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="krw-body" id="krw-body"></div>
+      <div class="krw-input-area">
+        <input type="text" class="krw-input" id="krw-input" placeholder="Nachricht schreiben..." autocomplete="off" />
+        <button class="krw-send" id="krw-send" aria-label="Senden">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+          </svg>
+        </button>
+      </div>
+      <div class="krw-footer">Powered by <a href="https://benjaminfeichter.com" target="_blank">KI.Reseller</a></div>
+    </div>
+  `;
+  document.body.appendChild(widget);
+
+  const launcher = document.getElementById('krw-launcher');
+  const windowEl = document.getElementById('krw-window');
+  const closeBtn = document.getElementById('krw-close');
+  const body = document.getElementById('krw-body');
+  const input = document.getElementById('krw-input');
+  const sendBtn = document.getElementById('krw-send');
+
+  function toggleWindow() {
+    state.isOpen = !state.isOpen;
+    windowEl.classList.toggle('open', state.isOpen);
+    if (state.isOpen && state.step === 0) {
+      setTimeout(() => triggerBotResponse(''), 400);
+    }
+    if (state.isOpen) input.focus();
+  }
+
+  function addMessage(text, sender) {
+    const msg = document.createElement('div');
+    msg.className = `krw-msg ${sender}`;
+    msg.textContent = text;
+    body.appendChild(msg);
+    body.scrollTop = body.scrollHeight;
+    state.messages.push({ sender, text, ts: Date.now() });
+  }
+
+  function showTyping() {
+    const wrap = document.createElement('div');
+    wrap.innerHTML = '<div class="krw-typing"><span></span><span></span><span></span></div>';
+    body.appendChild(wrap);
+    body.scrollTop = body.scrollHeight;
+    return wrap;
+  }
+
+  function hideTyping(el) {
+    if (el && el.parentNode) el.parentNode.removeChild(el);
+  }
+
+  async function triggerBotResponse(userMessage) {
+    state.lastMessage = userMessage;
+    const typing = showTyping();
+    const delay = 700 + Math.random() * 600;
+
+    // DEMO-MODUS: Lokale Antworten aus dem 5-Schritt-Flow
+    await new Promise(r => setTimeout(r, delay));
+    const flow = demoFlow.find(f => f.condition(state));
+    const reply = flow ? flow.response(state) : 'Ich leite Ihre Anfrage weiter.';
+    hideTyping(typing);
+    addMessage(reply, 'bot');
+  }
+
+  function handleSend() {
+    const text = input.value.trim();
+    if (!text) return;
+    addMessage(text, 'user');
+    input.value = '';
+    triggerBotResponse(text);
+  }
+
+  launcher.addEventListener('click', toggleWindow);
+  closeBtn.addEventListener('click', toggleWindow);
+  sendBtn.addEventListener('click', handleSend);
+  input.addEventListener('keypress', (e) => { if (e.key === 'Enter') handleSend(); });
+})();
+</script>
+
+</body>
+</html>
